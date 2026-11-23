@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>琉球三山統一 — 尚巴志の時代</title>
+  <link rel="stylesheet" href="試作_琉球三山統一_app/css/style.css?v=8" />
+</head>
+<body>
+  <!-- ==================== タイトル画面（首里城正殿・シンプル構成） ==================== -->
+  <div id="title-screen" class="screen-overlay title-shuri-bg">
+    <div class="title-card title-card-simple">
+      <div class="title-hero-frame">
+        <img src="試作_琉球三山統一_app/assets/scenes/shuri_title.jpg?v=2" alt="首里城正殿" class="title-hero-img" />
+        <div class="title-hero-vignette">
+          <span class="title-kicker">1415年〜1429年 ／ 尚巴志の時代</span>
+          <h1 class="title-logo">琉球三山統一</h1>
+        </div>
+      </div>
+
+      <div class="title-body-clean">
+        <div class="fullscreen-recommend" id="title-fs-bar">
+          <div class="fs-rec-text">
+            <b>🖥️ 全画面表示にしてから始めるのがおすすめです</b>
+          </div>
+          <button id="btn-title-fullscreen" class="btn-fs-rec">🖥️ 全画面にする</button>
+        </div>
+
+        <div class="title-actions">
+          <button id="btn-start-tut" class="btn-primary">🔰 チュートリアルで始める</button>
+          <button id="btn-start-new" class="btn-secondary">序章から始める</button>
+          <button id="btn-start-quick" class="btn-secondary">すぐ遊ぶ</button>
+          <button id="btn-continue" class="btn-secondary hidden">続きから再開</button>
+        </div>
+
+        <div class="title-actions" style="margin-bottom: 12px;">
+          <button id="btn-start-allstar" class="btn-allstar">🌟 群雄集結モード</button>
+        </div>
+
+        <div class="title-sub-links">
+          <label class="fs-auto-check">
+            <input type="checkbox" id="chk-auto-fullscreen" checked />
+            <span>開始時に自動で全画面にする</span>
+          </label>
+          <div class="title-ghost-group">
+            <button id="btn-title-bgm" class="btn-ghost">🎵 BGM</button>
+            <button id="btn-title-bio" class="btn-ghost">📖 図鑑</button>
+            <button id="btn-title-help" class="btn-ghost">❓ 遊び方</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 序章ダイジェスト画面 ==================== -->
+  <div id="prologue-screen" class="screen-overlay hidden">
+    <div class="prologue-card">
+      <img id="prologue-hero" class="prologue-hero" src="試作_琉球三山統一_app/assets/scenes/naha_trade.jpg" alt="" />
+      <div class="prologue-inner">
+        <div id="prologue-step" class="prologue-step">序章 1 / 3</div>
+        <h2 id="prologue-title">タイトル</h2>
+        <div id="prologue-body" class="prologue-body"></div>
+        <div id="prologue-chips" class="prologue-chips"></div>
+        <div class="prologue-footer">
+          <button id="btn-prologue-skip" class="btn-ghost">スキップしてすぐ始める</button>
+          <button id="btn-prologue-next" class="btn-primary">次へ ▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== メイン戦略画面 ==================== -->
+  <div class="app-shell" id="app-shell">
+    <header class="top-bar">
+      <div class="top-left">
+        <span id="turn-display" class="turn-badge">1415年 秋</span>
+        <span id="mode-badge" class="mode-badge hidden">🌟 群雄集結</span>
+        <span id="action-pips" class="action-pip-wrap">行動 2/2</span>
+      </div>
+
+      <div class="top-center">
+        <span id="res-gold" class="res-pill">資金 <b>360</b></span>
+        <span id="res-food" class="res-pill">兵糧 <b>480</b></span>
+        <span id="res-prestige" class="res-pill">威信 <b>50</b></span>
+        <span id="goal-strip" class="goal-strip"></span>
+      </div>
+
+      <div class="top-right">
+        <button id="btn-oracle" class="btn-top btn-oracle" title="神女・ユタのお告げ（1期1回）">🔮 お告げ</button>
+        <button id="btn-auto-one" class="btn-top btn-auto" title="AIに次の1手をお任せ">🤖 お任せ1手</button>
+        <button id="btn-auto-play" class="btn-top btn-auto" title="1手ずつ自動観戦">⏩ 自動観戦</button>
+        <select id="auto-speed-select" class="speed-select" title="自動観戦の速さ" aria-label="自動進行の速度">
+          <option value="slow">🐢 じっくり</option>
+          <option value="normal" selected>🚶 ふつう</option>
+          <option value="fast">🏃 はやめ</option>
+          <option value="turbo">⚡ 超高速</option>
+        </select>
+        <button id="btn-bgm-toggle" class="btn-top btn-bgm active" title="BGMのON/OFF">🎵 BGM ON</button>
+        <button id="btn-sfx-toggle" class="btn-top">🔊 効果音</button>
+        <button id="btn-fullscreen-top" class="btn-top" title="全画面表示の切替">🖥️ 全画面</button>
+        <button id="btn-open-bio" class="btn-top" title="人物列伝・世界遺産・沖縄の城跡図鑑">📖 図鑑</button>
+        <button id="btn-open-timeline" class="btn-top">📜 年表</button>
+        <button id="btn-open-help" class="btn-top">❓ 遊び方</button>
+        <button id="btn-open-tut" class="btn-top">🔰 案内</button>
+        <button id="btn-back-title" class="btn-top">タイトル</button>
+        <button id="btn-end-turn" class="btn-end-turn">次の期へ ▶</button>
+      </div>
+    </header>
+
+    <main class="main-workspace">
+      <!-- 左・中央：15世紀・沖縄本島20拠点戦略マップ -->
+      <section class="map-stage" id="map-stage">
+        <div id="boss-alert-bar" class="boss-alert-bar hidden">
+          <span class="boss-alert-pill">⚠️ 最終決戦</span>
+          <span id="boss-alert-text">八重山の覇王・オヤケアカハチ大艦隊が本島南部へ襲来！全拠点を撃滅せよ！</span>
+        </div>
+
+        <div id="spectator-bar" class="spectator-bar hidden">
+          <span class="spectator-pill" id="spectator-status">📺 自動観戦中</span>
+          <span class="spectator-text" id="spectator-text">尚巴志AIの次の一手を準備中…</span>
+          <div class="spectator-speeds">
+            <button class="sp-btn" data-speed="slow">🐢</button>
+            <button class="sp-btn active" data-speed="normal">🚶</button>
+            <button class="sp-btn" data-speed="fast">🏃</button>
+            <button class="sp-btn" data-speed="turbo">⚡</button>
+            <button class="sp-stop-btn" id="btn-spectator-stop">⏹ 停止</button>
+          </div>
+        </div>
+
+        <div id="guide-banner" class="guide-banner hidden">
+          <div class="guide-text"></div>
+          <button id="guide-close" class="guide-close" aria-label="閉じる">×</button>
+        </div>
+
+        <div id="map-svg-wrap" class="map-svg-wrap">
+          <svg id="map-svg" viewBox="12 18 1200 720" role="img" aria-label="沖縄本島 戦略地図"></svg>
+
+          <!-- 都道府県大戦風・開戦侵攻カットインバナー -->
+          <div id="invasion-banner" class="invasion-banner hidden"></div>
+
+          <div class="map-controls">
+            <div class="zoom-bar">
+              <button class="zoom-btn active" data-cam="all">全体</button>
+              <button class="zoom-btn" data-cam="south">🏯 中南部</button>
+              <button class="zoom-btn" data-cam="north">⛰️ 北部</button>
+            </div>
+            <div class="map-legend">
+              <div class="legend-row">
+                <span><i class="dot" style="background:#c83e2b"></i> 中山</span>
+                <span><i class="dot" style="background:#1e4d7b"></i> 北山</span>
+                <span><i class="dot" style="background:#2b6f4e"></i> 南山</span>
+                <span><i class="dot" style="background:#c48422"></i> 地域按司</span>
+                <span id="legend-akahachi" class="hidden"><i class="dot" style="background:#7d0a2b"></i> <b>アカハチ軍</b></span>
+                <span style="color:var(--ink-muted)">｜ ★勝利拠点 ⚓海路 金線＝同盟</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="map-status-mini" class="map-status-mini"></div>
+          <div class="gsi-credit">出典：国土地理院</div>
+        </div>
+
+        <!-- 武将顔グラフィック付き「軍議・セリフバー」 -->
+        <div class="speech-bar">
+          <div id="speech-avatar-wrap" class="speech-avatar-wrap">
+            <img id="speech-avatar" class="speech-avatar" src="試作_琉球三山統一_app/assets/portraits/hashi.jpg?v=6" alt="" />
+          </div>
+          <div class="speech-content">
+            <div id="speech-speaker" class="speech-speaker">尚巴志（中山世子）</div>
+            <div id="speech-text" class="speech-text">「三山統一への歩みを始めよう！」</div>
+            <div id="speech-news" class="speech-news">【速報】1415年 秋：開幕</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右：選択拠点の情報＆行動パネル -->
+      <aside id="side-panel" class="side-panel"></aside>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <button id="btn-fs-float-exit" class="fs-float-exit hidden" title="全画面表示を解除する（Escキーでも解除できます）">🗗 全画面解除</button>
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="試作_琉球三山統一_app/data/game_data.js?v=8"></script>
+  <script src="試作_琉球三山統一_app/js/engine.js?v=9"></script>
+  <script src="試作_琉球三山統一_app/js/bgm.js?v=5"></script>
+  <script src="試作_琉球三山統一_app/js/ui.js?v=13"></script>
+</body>
+</html>
