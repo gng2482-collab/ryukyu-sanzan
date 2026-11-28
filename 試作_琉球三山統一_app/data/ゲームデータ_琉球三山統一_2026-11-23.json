@@ -4330,11 +4330,11 @@
           "role": "プレイヤーの世子",
           "rationale": "戦いと交渉をどちらも選びやすい中心人物。",
           "stats": {
-            "leadership": 93,
-            "valor": 82,
-            "strategy": 91,
-            "governance": 88,
-            "diplomacy": 90
+            "leadership": 87,
+            "valor": 78,
+            "strategy": 84,
+            "governance": 81,
+            "diplomacy": 83
           },
           "initialPlaceId": "shuri",
           "title": "中山世子",
@@ -4358,11 +4358,11 @@
           "role": "王・内政のまとめ役",
           "rationale": "戦力よりも政務と交渉で支援する。",
           "stats": {
-            "leadership": 68,
-            "valor": 52,
-            "strategy": 76,
-            "governance": 88,
-            "diplomacy": 90
+            "leadership": 66,
+            "valor": 48,
+            "strategy": 74,
+            "governance": 84,
+            "diplomacy": 86
           },
           "initialPlaceId": "shuri",
           "title": "中山王",
@@ -4385,11 +4385,11 @@
           "role": "山田の協力者・防衛担当",
           "rationale": "防衛と築城に持ち味を持たせる。開始配置は伝承をもとにした設定。",
           "stats": {
-            "leadership": 88,
-            "valor": 85,
-            "strategy": 76,
-            "governance": 84,
-            "diplomacy": 60
+            "leadership": 85,
+            "valor": 80,
+            "strategy": 74,
+            "governance": 80,
+            "diplomacy": 58
           },
           "initialPlaceId": "yamada",
           "title": "山田按司",
@@ -4412,11 +4412,11 @@
           "role": "北山王・今帰仁の守備",
           "rationale": "北の守りと交渉の両方で手応えをつくる。",
           "stats": {
-            "leadership": 90,
-            "valor": 93,
-            "strategy": 76,
-            "governance": 68,
-            "diplomacy": 74
+            "leadership": 89,
+            "valor": 92,
+            "strategy": 73,
+            "governance": 64,
+            "diplomacy": 70
           },
           "initialPlaceId": "nakijin",
           "title": "北山王",
@@ -4440,10 +4440,10 @@
           "rationale": "君主と役割が重ならないよう、戦闘寄りにする。",
           "stats": {
             "leadership": 74,
-            "valor": 92,
-            "strategy": 52,
-            "governance": 45,
-            "diplomacy": 40
+            "valor": 91,
+            "strategy": 48,
+            "governance": 42,
+            "diplomacy": 38
           },
           "initialPlaceId": "nakijin",
           "title": "北山猛将",
@@ -4466,11 +4466,11 @@
           "role": "南山王・対外交渉",
           "rationale": "南山が外との交易で持ち直す選択肢をつくる。",
           "stats": {
-            "leadership": 79,
+            "leadership": 80,
             "valor": 68,
-            "strategy": 80,
-            "governance": 74,
-            "diplomacy": 89
+            "strategy": 82,
+            "governance": 77,
+            "diplomacy": 90
           },
           "initialPlaceId": "shimajiri",
           "title": "南山王",
@@ -4493,11 +4493,11 @@
           "role": "政務・交易を担当",
           "rationale": "国際交易と政務を強め、前線の武将と役割を分ける。",
           "stats": {
-            "leadership": 48,
-            "valor": 38,
-            "strategy": 88,
-            "governance": 94,
-            "diplomacy": 96
+            "leadership": 44,
+            "valor": 34,
+            "strategy": 84,
+            "governance": 90,
+            "diplomacy": 91
           },
           "initialPlaceId": null,
           "title": "長史・王相",
@@ -4521,11 +4521,11 @@
           "role": "北山支配後の監守候補",
           "rationale": "城を得た後の統治に人員を割く判断につなげる。",
           "stats": {
-            "leadership": 78,
-            "valor": 74,
-            "strategy": 74,
-            "governance": 83,
-            "diplomacy": 70
+            "leadership": 76,
+            "valor": 70,
+            "strategy": 72,
+            "governance": 80,
+            "diplomacy": 68
           },
           "initialPlaceId": null,
           "title": "北山監守候補",
@@ -4958,11 +4958,11 @@
         "title": "琉球の王女",
         "era": "15世紀中頃（尚泰久の王女・IF参戦）",
         "stats": {
-          "leadership": 74,
-          "valor": 58,
-          "strategy": 89,
-          "governance": 86,
-          "diplomacy": 95
+          "leadership": 68,
+          "valor": 52,
+          "strategy": 84,
+          "governance": 80,
+          "diplomacy": 91
         },
         "trait": {
           "id": "princess_grace",
@@ -4985,11 +4985,11 @@
         "title": "王妃・女傑",
         "era": "15世紀後半（尚円王の王妃・尚真王の母・IF参戦）",
         "stats": {
-          "leadership": 70,
-          "valor": 46,
-          "strategy": 94,
-          "governance": 95,
-          "diplomacy": 92
+          "leadership": 64,
+          "valor": 42,
+          "strategy": 91,
+          "governance": 89,
+          "diplomacy": 86
         },
         "trait": {
           "id": "queen_regent",
@@ -5012,11 +5012,11 @@
         "title": "黄金時代の名君",
         "era": "1465〜1526年頃（第二尚氏第3代王・IF参戦）",
         "stats": {
-          "leadership": 89,
-          "valor": 74,
-          "strategy": 88,
-          "governance": 96,
-          "diplomacy": 93
+          "leadership": 84,
+          "valor": 68,
+          "strategy": 84,
+          "governance": 92,
+          "diplomacy": 88
         },
         "trait": {
           "id": "golden_king",
@@ -5039,11 +5039,11 @@
         "title": "越来按司・豪傑",
         "era": "15世紀中頃（護佐丸・阿麻和利の乱・IF参戦）",
         "stats": {
-          "leadership": 91,
-          "valor": 96,
-          "strategy": 72,
-          "governance": 64,
-          "diplomacy": 55
+          "leadership": 86,
+          "valor": 94,
+          "strategy": 66,
+          "governance": 56,
+          "diplomacy": 48
         },
         "trait": {
           "id": "demon_general",
@@ -5066,11 +5066,11 @@
         "title": "勝連按司・風雲児",
         "era": "15世紀中頃（勝連按司・IF参戦）",
         "stats": {
-          "leadership": 91,
-          "valor": 89,
-          "strategy": 92,
-          "governance": 88,
-          "diplomacy": 91
+          "leadership": 87,
+          "valor": 86,
+          "strategy": 88,
+          "governance": 82,
+          "diplomacy": 86
         },
         "trait": {
           "id": "kimutaka",
@@ -5093,11 +5093,11 @@
         "title": "八重山の覇王",
         "era": "1500年頃（八重山大艦隊・本島統一後に襲来する真のラスボス）",
         "stats": {
-          "leadership": 99,
-          "valor": 99,
-          "strategy": 93,
-          "governance": 86,
-          "diplomacy": 82
+          "leadership": 94,
+          "valor": 96,
+          "strategy": 86,
+          "governance": 78,
+          "diplomacy": 76
         },
         "trait": {
           "id": "southern_overlord",
@@ -5121,10 +5121,10 @@
         "era": "15世紀末〜16世紀初頭（宮古島・IF参戦）",
         "stats": {
           "leadership": 87,
-          "valor": 84,
-          "strategy": 86,
-          "governance": 88,
-          "diplomacy": 84
+          "valor": 83,
+          "strategy": 83,
+          "governance": 84,
+          "diplomacy": 80
         },
         "trait": {
           "id": "miyako_admiral",
@@ -5147,11 +5147,11 @@
         "title": "不屈の三司官",
         "era": "1549〜1611年（薩摩侵攻期・IF参戦）",
         "stats": {
-          "leadership": 76,
-          "valor": 65,
-          "strategy": 93,
-          "governance": 92,
-          "diplomacy": 95
+          "leadership": 74,
+          "valor": 62,
+          "strategy": 90,
+          "governance": 88,
+          "diplomacy": 93
         },
         "trait": {
           "id": "unyielding",

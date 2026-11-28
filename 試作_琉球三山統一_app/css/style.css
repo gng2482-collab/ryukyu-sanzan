@@ -988,10 +988,37 @@ button:not(:disabled):active { transform: translateY(1px); }
 @keyframes toastIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
 
 @media (max-width: 960px) {
-  .app-shell { height: auto; max-height: none; overflow: auto; }
-  .main-workspace { grid-template-columns: 1fr; overflow: visible; }
-  .map-stage { min-height: 430px; max-height: 60vh; }
-  .side-panel { border-left: none; border-top: 2px solid var(--border-strong); overflow: visible; }
+  .app-shell { height: 100dvh; max-height: 100dvh; overflow: hidden; }
+  .main-workspace { grid-template-columns: 1fr; position: relative; flex: 1; min-height: 0; overflow: hidden; }
+  .map-stage { height: 100%; min-height: 0; max-height: none; }
+  .side-panel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-height: 76vh;
+    z-index: 52;
+    border-left: none;
+    border-top: 3px solid var(--ryukyu-gold);
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -12px 36px rgba(8, 20, 34, 0.52);
+    transform: translateY(105%);
+    transition: transform 0.24s ease;
+    overflow-y: auto;
+  }
+  .side-panel.mobile-open {
+    transform: translateY(0);
+  }
+  .mobile-sheet-bar {
+    display: flex !important;
+  }
+  .mobile-sheet-fab {
+    display: inline-flex !important;
+  }
+  .speech-bar { min-height: 82px; padding: 7px 10px; gap: 9px; }
+  .speech-avatar-wrap { width: 58px !important; height: 58px !important; }
+  .speech-text { font-size: 13.5px; }
+  .speech-news { font-size: 11px; }
   .title-pillars, .timeline-compare, .bio-layout, .ending-stats, .theater-duel { grid-template-columns: 1fr; }
   .bio-list { border-right: none; border-bottom: 1px solid var(--border-soft); max-height: 170px; padding-bottom: 8px; }
   .card-hand-grid { grid-template-columns: repeat(2, 1fr) !important; }
@@ -2000,3 +2027,1087 @@ button:not(:disabled):active { transform: translateY(1px); }
 .toast-container {
   bottom: 156px;
 }
+
+/* ==================== V8: 第3シナリオ・城主選択・急転カットイン・先島インセット ==================== */
+.btn-grand {
+  background: linear-gradient(135deg, #1b3b5f 0%, #9b2226 52%, #ca6702 100%);
+  color: #fffdf5;
+  font-size: 14px;
+  font-weight: 900;
+  padding: 11px 20px;
+  border-radius: 12px;
+  border: 2px solid #ffd97d;
+  box-shadow: 0 5px 18px rgba(155, 34, 38, 0.36);
+}
+.btn-grand:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.sakishima-cutin {
+  position: fixed;
+  inset: 0;
+  z-index: 98;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at center, rgba(16, 26, 44, 0.94) 0%, rgba(5, 8, 16, 0.98) 100%);
+  color: #fffaf0;
+  text-align: center;
+  animation: cutinFadeIn 0.35s ease;
+}
+.sakishima-cutin.alert-flash {
+  background: radial-gradient(circle at center, rgba(138, 14, 36, 0.96) 0%, rgba(18, 6, 12, 0.99) 100%);
+  animation: cutinGlitch 0.45s ease;
+}
+.sakishima-cutin.satsuma-flash {
+  background: radial-gradient(circle at center, rgba(22, 34, 58, 0.97) 0%, rgba(7, 10, 18, 0.99) 100%);
+  animation: cutinGlitch 0.45s ease;
+}
+.cutin-kicker {
+  display: inline-block;
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: #ffd966;
+  color: #1f1404;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  margin-bottom: 14px;
+}
+.cutin-headline {
+  font-size: clamp(26px, 4.4vw, 46px);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.8);
+  margin: 0 0 14px;
+}
+.cutin-sub {
+  max-width: 680px;
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: #f7ebd4;
+  background: rgba(0, 0, 0, 0.44);
+  border: 1.5px solid rgba(255, 217, 102, 0.55);
+  border-radius: 14px;
+  padding: 14px 20px;
+  margin-bottom: 18px;
+  white-space: pre-line;
+}
+.cutin-cast-row {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.cutin-cast-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(15, 25, 40, 0.85);
+  border: 2px solid #ffd966;
+  border-radius: 14px;
+  padding: 10px 16px;
+  text-align: left;
+  min-width: 240px;
+}
+@keyframes cutinFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes cutinGlitch {
+  0% { transform: scale(1.06) translate(-8px, 4px); filter: brightness(1.8); }
+  25% { transform: scale(0.98) translate(8px, -5px); filter: contrast(1.4); }
+  50% { transform: scale(1.03) translate(-5px, -3px); }
+  75% { transform: scale(1) translate(4px, 3px); }
+  100% { transform: scale(1) translate(0, 0); filter: none; }
+}
+
+.lord-select-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 10px;
+  max-height: 62vh;
+  overflow-y: auto;
+  padding: 2px;
+}
+.lord-card {
+  background: #fff;
+  border: 2px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 10px 11px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.lord-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ryukyu-gold);
+  box-shadow: 0 6px 16px rgba(21, 47, 73, 0.16);
+}
+.lord-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lord-retainer-strip {
+  font-size: 11px;
+  color: var(--ink-muted);
+  background: var(--bg-panel-sub);
+  border-radius: 7px;
+  padding: 4px 8px;
+}
+.provisional-banner {
+  background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 55%, #b07d24 100%);
+  color: #fffdf6;
+  border-radius: 14px;
+  padding: 22px 20px;
+  text-align: center;
+  margin-bottom: 14px;
+  border: 2px solid #ffe49c;
+}
+.sakishima-inset-pop {
+  animation: insetPop 0.65s cubic-bezier(0.22, 1.35, 0.36, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes insetPop {
+  0% { opacity: 0; transform: scale(0.75); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* ==================== V9: 上部メニュー統合・資源増減ポップ・スマホ用ボトムシート ==================== */
+.top-menu-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.btn-menu-toggle {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(248, 212, 107, 0.6);
+}
+.top-menu-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 85;
+  min-width: 230px;
+  background: linear-gradient(180deg, #16314c 0%, #0f2338 100%);
+  border: 2px solid var(--ryukyu-gold);
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 12px 32px rgba(6, 16, 28, 0.62);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.menu-item-btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: #fffaf0;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+.menu-item-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.menu-item-btn.btn-bgm.active {
+  background: rgba(201, 146, 43, 0.25);
+  color: #ffe8a3;
+}
+.menu-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.16);
+  margin: 3px 4px;
+}
+
+.res-pill.stat-pop-up {
+  animation: resPopUp 0.62s ease;
+}
+.res-pill.stat-pop-down {
+  animation: resPopDown 0.62s ease;
+}
+@keyframes resPopUp {
+  0% { transform: scale(1); background: rgba(46, 178, 104, 0.55); border-color: #8df5ba; }
+  40% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+@keyframes resPopDown {
+  0% { transform: scale(1); background: rgba(214, 72, 52, 0.52); border-color: #ffa596; }
+  40% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+.mobile-sheet-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 6px;
+  border-bottom: 1.5px solid var(--border-soft);
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--ryukyu-indigo);
+}
+.mobile-sheet-fab {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  z-index: 10;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(180deg, #dc4e38 0%, var(--bingata-red) 100%);
+  color: #fff;
+  border: 2px solid #ffe39b;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 900;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+/* ==================== V10: 名宝アイテム・三國志V風ヘクス戦術合戦・グラフィック演出強化 ==================== */
+.btn-items {
+  background: linear-gradient(180deg, #a66c1b 0%, #75460d 100%);
+  border-color: #ffe08a;
+  color: #fff8df;
+  box-shadow: 0 2px 10px rgba(201, 146, 43, 0.35);
+}
+.btn-items:hover:not(:disabled) {
+  background: linear-gradient(180deg, #be7e22 0%, #8a5310 100%);
+  transform: translateY(-1px);
+}
+
+.stat-bonus {
+  color: #168049;
+  font-weight: 900;
+  font-size: 0.92em;
+}
+
+/* 名宝・装備モーダル */
+.items-modal-layout {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 14px;
+  min-height: 410px;
+}
+.items-officer-col {
+  border-right: 1.5px solid var(--border-soft);
+  padding-right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+.items-off-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  background: #fff;
+  border: 1.5px solid var(--border-soft);
+  border-radius: 11px;
+  padding: 7px 9px;
+}
+.items-off-btn.active {
+  background: linear-gradient(90deg, #fff6df 0%, #fffdf8 100%);
+  border-color: var(--ryukyu-gold);
+  box-shadow: 0 3px 10px rgba(201, 146, 43, 0.2);
+}
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px;
+  max-height: 54vh;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.item-card {
+  background: linear-gradient(180deg, #fffdf8 0%, #f8f1e1 100%);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.item-card.ssr {
+  border-color: #d69c24;
+  background: linear-gradient(180deg, #fffbf0 0%, #faecc8 100%);
+  box-shadow: 0 4px 12px rgba(214, 156, 36, 0.18);
+}
+.item-card.locked {
+  opacity: 0.62;
+  background: #f1ede4;
+  border-style: dashed;
+}
+.item-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rarity-pill {
+  font-size: 10px;
+  font-weight: 900;
+  padding: 1px 7px;
+  border-radius: 999px;
+  letter-spacing: 0.05em;
+}
+.rarity-SSR { background: linear-gradient(90deg, #b83324, #d99124); color: #fff; }
+.rarity-SR  { background: #245785; color: #fff; }
+.rarity-R   { background: #4a6b57; color: #fff; }
+.item-bonus-strip {
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #16663d;
+  background: #e2f6eb;
+  border-radius: 7px;
+  padding: 3px 8px;
+}
+
+/* 三國志V（3DS）風 ヘクス戦術合戦シアター */
+.tactical-shell {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2.5px solid #e6b84c;
+  background:
+    linear-gradient(180deg, rgba(10, 20, 34, 0.88) 0%, rgba(16, 32, 50, 0.92) 100%),
+    url("../assets/scenes/battle_gusuku.jpg") center/cover no-repeat;
+  color: #fffaf0;
+  box-shadow: 0 12px 36px rgba(6, 14, 24, 0.65);
+}
+.tactical-shell.shake {
+  animation: theaterShake 0.34s ease;
+}
+.tactical-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 9px 14px;
+  background: linear-gradient(90deg, rgba(120, 22, 20, 0.9) 0%, rgba(20, 42, 68, 0.92) 50%, rgba(16, 52, 78, 0.9) 100%);
+  border-bottom: 2px solid rgba(246, 204, 100, 0.7);
+}
+.tac-turn-pill {
+  background: #ffd86b;
+  color: #211404;
+  font-size: 12.5px;
+  font-weight: 900;
+  padding: 3px 12px;
+  border-radius: 999px;
+}
+.tac-force-summary {
+  display: flex;
+  gap: 12px;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.tactical-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 295px;
+  gap: 10px;
+  padding: 10px 12px 12px;
+}
+.hex-board-wrap {
+  background: radial-gradient(circle at center, rgba(22, 52, 76, 0.65) 0%, rgba(9, 22, 36, 0.86) 100%);
+  border: 1.5px solid rgba(246, 204, 100, 0.45);
+  border-radius: 12px;
+  padding: 6px;
+  position: relative;
+}
+#tac-hex-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+}
+.hex-poly {
+  stroke: rgba(255, 246, 215, 0.34);
+  stroke-width: 1.6;
+  transition: filter 0.12s ease, stroke 0.12s ease;
+  cursor: pointer;
+}
+.hex-poly:hover {
+  filter: brightness(1.16);
+}
+.hex-poly.reachable {
+  stroke: #5cf2a4;
+  stroke-width: 3.2;
+  filter: brightness(1.18);
+}
+.hex-poly.attackable {
+  stroke: #ff5b4d;
+  stroke-width: 3.6;
+  filter: brightness(1.15);
+}
+.hex-poly.selected {
+  stroke: #ffe47a;
+  stroke-width: 3.8;
+}
+.tac-unit-group {
+  cursor: pointer;
+}
+.tac-unit-group.acted {
+  opacity: 0.68;
+}
+.tac-fx-pop {
+  animation: fxFloatUp 1.3s ease-out forwards;
+  pointer-events: none;
+}
+.tac-slash-line {
+  stroke: #fff5b8;
+  stroke-width: 5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px #ff5c38);
+  animation: tacFlash 0.55s ease-out forwards;
+}
+@keyframes tacFlash {
+  0% { opacity: 1; stroke-width: 8; }
+  100% { opacity: 0; stroke-width: 1; }
+}
+
+.tactical-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tac-unit-card {
+  background: rgba(12, 26, 44, 0.88);
+  border: 1.5px solid rgba(246, 204, 100, 0.55);
+  border-radius: 11px;
+  padding: 9px 10px;
+}
+.tac-cmd-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.tac-cmd-btn {
+  background: linear-gradient(180deg, #25486b 0%, #17314c 100%);
+  color: #fffaf0;
+  border: 1.5px solid rgba(246, 204, 100, 0.5);
+  border-radius: 9px;
+  padding: 7px 8px;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+.tac-cmd-btn:hover:not(:disabled) {
+  border-color: #ffe382;
+  background: linear-gradient(180deg, #2f5b85 0%, #1f4163 100%);
+}
+.tac-cmd-btn.active {
+  background: linear-gradient(180deg, #d84b34 0%, #a32a18 100%);
+  border-color: #ffe482;
+  box-shadow: 0 0 10px rgba(235, 92, 66, 0.55);
+}
+.tac-cmd-btn.trump-btn {
+  grid-column: span 2;
+  background: linear-gradient(90deg, #8a358e 0%, #c98624 100%);
+  border-color: #ffe89e;
+  color: #fffdf5;
+}
+.formation-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  margin-top: 6px;
+}
+.form-chip {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e8e2d5;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 7px;
+  padding: 4px 2px;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-align: center;
+}
+.form-chip.active {
+  background: #f0be4a;
+  color: #1f1404;
+  border-color: #fff3b8;
+}
+.tac-log-box {
+  background: rgba(7, 16, 28, 0.85);
+  border: 1px solid rgba(246, 204, 100, 0.35);
+  border-radius: 10px;
+  padding: 7px 9px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  max-height: 138px;
+  overflow-y: auto;
+  color: #f6ecd6;
+}
+.tac-log-line {
+  padding: 2px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.tac-log-line:first-child {
+  color: #ffe58f;
+  font-weight: 800;
+}
+
+@media (max-width: 900px) {
+  .tactical-main { grid-template-columns: 1fr; }
+  .items-modal-layout { grid-template-columns: 1fr; }
+  .items-officer-col { border-right: none; border-bottom: 1.5px solid var(--border-soft); max-height: 150px; padding-right: 0; padding-bottom: 8px; }
+}
+
+/* ==================== V11: 実在史跡・実写写真＆沖縄観光ガイド ==================== */
+.site-note-box.site-clickable {
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+  position: relative;
+}
+.site-note-box.site-clickable:hover {
+  transform: translateY(-1px);
+  border-color: var(--ryukyu-gold);
+  background: linear-gradient(90deg, #fff6de 0%, #fffdf8 100%);
+  box-shadow: 0 4px 12px rgba(201, 146, 43, 0.24);
+}
+.site-tap-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #174c78 0%, #1d6d8c 100%);
+  color: #fffdf5;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: 0 2px 6px rgba(21, 68, 108, 0.22);
+}
+
+.wh-card.site-clickable,
+.castle-item.site-clickable {
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.wh-card.site-clickable:hover,
+.castle-item.site-clickable:hover {
+  transform: translateY(-2px);
+  border-color: var(--ryukyu-gold);
+  box-shadow: 0 6px 16px rgba(21, 47, 73, 0.16);
+}
+.site-card-photo-hint {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  font-size: 11px;
+  font-weight: 800;
+  color: #1a5c8a;
+}
+
+/* 観光雑誌風 史跡実写フォトモーダル */
+.site-photo-hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 360px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #10263b;
+  border: 2px solid var(--ryukyu-gold);
+  box-shadow: 0 8px 26px rgba(12, 30, 50, 0.28);
+  margin-bottom: 14px;
+}
+.site-photo-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, #15314a 25%, #234c70 45%, #15314a 65%);
+  background-size: 220% 100%;
+  animation: siteShimmer 1.35s ease-in-out infinite;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #e6f2fa;
+  font-size: 13px;
+  font-weight: 700;
+}
+@keyframes siteShimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+.site-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.38s ease, transform 0.5s ease;
+  cursor: zoom-in;
+}
+.site-photo-img.loaded {
+  opacity: 1;
+}
+.site-photo-hero:hover .site-photo-img.loaded {
+  transform: scale(1.025);
+}
+.site-photo-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 28px 18px 14px;
+  background: linear-gradient(180deg, rgba(8, 20, 34, 0) 0%, rgba(8, 20, 34, 0.78) 58%, rgba(8, 18, 30, 0.94) 100%);
+  color: #fffdf6;
+  pointer-events: none;
+}
+.site-photo-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.site-photo-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(4px);
+}
+.site-photo-badge.wh {
+  background: linear-gradient(90deg, #c98624 0%, #e5b342 100%);
+  color: #1e1304;
+  border-color: #fff2b2;
+}
+.site-photo-title {
+  margin: 0;
+  font-size: clamp(20px, 2.8vw, 26px);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+.site-photo-reading {
+  font-size: 12px;
+  color: #dbe8f4;
+  margin-left: 6px;
+  font-weight: 600;
+}
+.site-photo-catch {
+  margin-top: 4px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #ffe8a8;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+}
+.site-photo-credit {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  background: rgba(10, 24, 38, 0.72);
+  color: #e4eef7;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+
+.tourism-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.tourism-card {
+  background: #fff;
+  border: 1.5px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 11px 13px;
+}
+.tourism-card.full-span {
+  grid-column: span 2;
+  background: linear-gradient(180deg, #fffdf8 0%, #fbf4e4 100%);
+  border-color: #dec89c;
+}
+.tourism-card-title {
+  font-size: 12.5px;
+  font-weight: 900;
+  color: var(--ryukyu-indigo);
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.tourism-highlights-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-main);
+}
+.tourism-highlights-list li {
+  margin-bottom: 4px;
+}
+.tourism-card-body {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-main);
+}
+.site-wiki-extract {
+  background: var(--bg-panel-sub);
+  border-left: 4px solid var(--ryukyu-indigo-light);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  line-height: 1.68;
+  color: #353028;
+  margin-bottom: 12px;
+}
+.tourism-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.tourism-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+.tourism-link-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+.tourism-link-btn.maps {
+  background: linear-gradient(180deg, #278a5b 0%, #1b6944 100%);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(27, 105, 68, 0.25);
+}
+.tourism-link-btn.photos {
+  background: linear-gradient(180deg, #1f659c 0%, #164b75 100%);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(22, 75, 117, 0.25);
+}
+.tourism-link-btn.wiki {
+  background: #fff;
+  color: var(--ryukyu-indigo);
+  border: 1.5px solid var(--border-strong);
+}
+
+@media (max-width: 720px) {
+  .tourism-card-grid { grid-template-columns: 1fr; }
+  .tourism-card.full-span { grid-column: span 1; }
+}
+
+/* ==================== 武将カード選択＆列伝ボタン ==================== */
+.officer-mini-card.selectable-actor {
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+}
+.officer-mini-card.selectable-actor:hover {
+  border-color: var(--ryukyu-gold);
+  transform: translateY(-1px);
+}
+.officer-mini-card.selected-actor {
+  border: 2px solid var(--bingata-red);
+  background: linear-gradient(90deg, #fff8ee 0%, #fffdf8 100%);
+  box-shadow: 0 0 0 3px rgba(200, 62, 43, 0.15);
+}
+.officer-card-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.ready-badge.selected-pill {
+  background: var(--bingata-red);
+  color: #fff;
+}
+.btn-bio-mini {
+  background: #fffdf5;
+  color: var(--ryukyu-indigo);
+  border: 1.2px solid var(--border-strong);
+  border-radius: 7px;
+  padding: 3px 8px;
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.btn-bio-mini:hover {
+  background: #fff2d4;
+  border-color: var(--ryukyu-gold);
+}
+@keyframes cmdFocusPulse {
+  0% { box-shadow: 0 0 0 0 rgba(200, 62, 43, 0.45); }
+  50% { box-shadow: 0 0 0 6px rgba(200, 62, 43, 0.18); }
+  100% { box-shadow: 0 0 0 0 rgba(200, 62, 43, 0); }
+}
+.cmd-focus-flash {
+  animation: cmdFocusPulse 0.55s ease;
+}
+
+/* ==================== ヘクス戦術合戦：経過バナー・行動ハイライト・撃破演出 ==================== */
+.tac-phase-strip {
+  margin: 0 0 8px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, rgba(200, 62, 43, 0.85), rgba(145, 36, 28, 0.85));
+  border: 1.5px solid rgba(255, 224, 130, 0.7);
+  color: #fffdf5;
+  font-size: 12.5px;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 0.4px;
+}
+.tac-phase-strip.enemy-phase {
+  background: linear-gradient(90deg, rgba(26, 68, 114, 0.92), rgba(16, 42, 74, 0.92));
+  border-color: #82d4ff;
+}
+@keyframes tacHaloSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.tac-active-halo {
+  animation: tacHaloSpin 4s linear infinite;
+}
+@keyframes tacDefeatFade {
+  0% { opacity: 1; transform: scale(1.12); }
+  65% { opacity: 0.95; transform: scale(1.0); }
+  100% { opacity: 0.18; transform: scale(0.84); }
+}
+.tac-defeat-ghost {
+  animation: tacDefeatFade 0.72s ease-out forwards;
+}
+
+/* ==================== 史跡絵巻：当時／現在 油彩調切替UI ==================== */
+.site-era-toggle-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.site-era-btn {
+  flex: 1;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-panel-sub);
+  color: var(--ryukyu-indigo);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.site-era-btn:hover {
+  background: #fff3d6;
+}
+.site-era-btn.active {
+  background: linear-gradient(180deg, #9c2b1e 0%, #741c13 100%);
+  color: #fffdf5;
+  border-color: var(--ryukyu-gold);
+  box-shadow: 0 3px 10px rgba(116, 28, 19, 0.25);
+}
+.site-photo-hero.oil-frame {
+  border: 3px solid var(--ryukyu-gold);
+  box-shadow: inset 0 0 28px rgba(24, 14, 6, 0.55), 0 8px 22px rgba(18, 28, 42, 0.22);
+}
+.site-photo-img.oil-art-past {
+  filter: sepia(0.24) saturate(1.22) contrast(1.08) brightness(0.92);
+  transition: filter 0.35s ease, transform 0.45s ease;
+}
+.site-photo-img.oil-art-now {
+  filter: saturate(1.25) contrast(1.04) brightness(1.08) hue-rotate(-6deg);
+  transition: filter 0.35s ease, transform 0.45s ease;
+}
+.site-photo-img.oil-art-custom {
+  filter: contrast(1.03) saturate(1.06);
+  transition: filter 0.35s ease;
+}
+.oil-canvas-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(255, 240, 200, 0.08) 1px, transparent 1px),
+    linear-gradient(135deg, rgba(160, 110, 42, 0.14) 0%, transparent 45%, rgba(16, 36, 58, 0.22) 100%);
+  background-size: 6px 6px, 100% 100%;
+  mix-blend-mode: soft-light;
+}
+.site-art-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.site-art-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.map-place-label-btn {
+  cursor: pointer;
+}
+.map-place-label-btn:hover rect {
+  fill: rgba(140, 42, 24, 0.96);
+  stroke: #ffe47a;
+  stroke-width: 1.8;
+}
+.terrain-inline-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--bg-panel-sub);
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ryukyu-indigo);
+}
+
+/* ==================== 4シナリオ選択カード＆シナリオ2勢力選択 ==================== */
+.scenario-section-head {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ryukyu-indigo);
+  margin: 6px 0 8px;
+  text-align: left;
+}
+.scenario-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 12px;
+}
+@media (max-width: 640px) {
+  .scenario-card-grid { grid-template-columns: 1fr; }
+}
+.scenario-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 2px solid var(--border-strong);
+  background: linear-gradient(180deg, #fffdf8, #f9f2e3);
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+  color: var(--ink-main);
+}
+.scenario-card:hover:not(.locked) {
+  transform: translateY(-2px);
+  border-color: var(--bingata-red);
+  box-shadow: 0 6px 16px rgba(140, 42, 24, 0.18);
+}
+.scenario-card.cleared {
+  border-color: #2b8a57;
+  background: linear-gradient(180deg, #f6fff9, #ebf8f0);
+}
+.scenario-card.locked {
+  opacity: 0.72;
+  background: linear-gradient(180deg, #f2efe9, #e7e2d8);
+  border-style: dashed;
+  border-color: #b4a998;
+  cursor: not-allowed;
+}
+.scenario-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.scenario-num-pill {
+  font-size: 10.5px;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--ryukyu-indigo);
+  color: #fffaf0;
+}
+.scenario-status-pill {
+  font-size: 10.5px;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.scenario-status-pill.open { background: #fff0d6; color: #8c4d08; }
+.scenario-status-pill.cleared { background: #248250; color: #fff; }
+.scenario-status-pill.locked { background: #6c645a; color: #f6f2eb; }
+.scenario-card-title {
+  font-size: 14.5px;
+  font-weight: 900;
+  color: var(--ryukyu-indigo);
+  line-height: 1.25;
+}
+.scenario-card-sub {
+  font-size: 11.2px;
+  font-weight: 700;
+  color: var(--bingata-red);
+}
+.scenario-card-meta {
+  font-size: 10.8px;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+.scenario-card-lock-hint {
+  font-size: 10.8px;
+  font-weight: 800;
+  color: #7c4d14;
+  background: rgba(255, 240, 210, 0.75);
+  border-radius: 6px;
+  padding: 3px 7px;
+  margin-top: 2px;
+}
+
+.s2-faction-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 760px) {
+  .s2-faction-grid { grid-template-columns: 1fr; }
+}
+.s2-faction-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  padding: 12px;
+  border-radius: 12px;
+  border: 2px solid var(--border-strong);
+  background: #fffdf8;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.s2-faction-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--bingata-red);
+  box-shadow: 0 8px 18px rgba(140, 42, 24, 0.16);
+}
+
+
+
+

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>琉球三山統一 — 尚巴志の時代</title>
-  <link rel="stylesheet" href="試作_琉球三山統一_app/css/style.css?v=8" />
+  <link rel="stylesheet" href="試作_琉球三山統一_app/css/style.css?v=15" />
 </head>
 <body>
   <!-- ==================== タイトル画面（首里城正殿・シンプル構成） ==================== -->
@@ -29,13 +29,14 @@
         <div class="title-actions">
           <button id="btn-start-tut" class="btn-primary">🔰 チュートリアルで始める</button>
           <button id="btn-start-new" class="btn-secondary">序章から始める</button>
-          <button id="btn-start-quick" class="btn-secondary">すぐ遊ぶ</button>
+          <button id="btn-start-quick" class="btn-secondary">シナリオ1をすぐ遊ぶ</button>
           <button id="btn-continue" class="btn-secondary hidden">続きから再開</button>
         </div>
 
-        <div class="title-actions" style="margin-bottom: 12px;">
-          <button id="btn-start-allstar" class="btn-allstar">🌟 群雄集結モード</button>
+        <div class="scenario-section-head">
+          <span>📜 シナリオを選ぶ（クリアで新たな時代が解放されます）</span>
         </div>
+        <div id="title-scenario-grid" class="scenario-card-grid"></div>
 
         <div class="title-sub-links">
           <label class="fs-auto-check">
@@ -86,6 +87,7 @@
       </div>
 
       <div class="top-right">
+        <button id="btn-open-items" class="btn-top btn-items" title="琉球の名宝を確認・武将に装備する">🗡️ 名宝</button>
         <button id="btn-oracle" class="btn-top btn-oracle" title="神女・ユタのお告げ（1期1回）">🔮 お告げ</button>
         <button id="btn-auto-one" class="btn-top btn-auto" title="AIに次の1手をお任せ">🤖 お任せ1手</button>
         <button id="btn-auto-play" class="btn-top btn-auto" title="1手ずつ自動観戦">⏩ 自動観戦</button>
@@ -95,14 +97,21 @@
           <option value="fast">🏃 はやめ</option>
           <option value="turbo">⚡ 超高速</option>
         </select>
-        <button id="btn-bgm-toggle" class="btn-top btn-bgm active" title="BGMのON/OFF">🎵 BGM ON</button>
-        <button id="btn-sfx-toggle" class="btn-top">🔊 効果音</button>
-        <button id="btn-fullscreen-top" class="btn-top" title="全画面表示の切替">🖥️ 全画面</button>
-        <button id="btn-open-bio" class="btn-top" title="人物列伝・世界遺産・沖縄の城跡図鑑">📖 図鑑</button>
-        <button id="btn-open-timeline" class="btn-top">📜 年表</button>
-        <button id="btn-open-help" class="btn-top">❓ 遊び方</button>
-        <button id="btn-open-tut" class="btn-top">🔰 案内</button>
-        <button id="btn-back-title" class="btn-top">タイトル</button>
+        <div class="top-menu-wrap">
+          <button id="btn-top-menu" class="btn-top btn-menu-toggle" aria-expanded="false" title="設定・図鑑・ヘルプを開く">≡ メニュー</button>
+          <div id="top-menu-dropdown" class="top-menu-dropdown hidden">
+            <button id="btn-open-bio" class="menu-item-btn">📖 琉球図鑑（列伝・世界遺産・城跡）</button>
+            <button id="btn-open-timeline" class="menu-item-btn">📜 年表の比較</button>
+            <button id="btn-open-help" class="menu-item-btn">❓ 遊び方</button>
+            <button id="btn-open-tut" class="menu-item-btn">🔰 チュートリアル案内</button>
+            <div class="menu-divider"></div>
+            <button id="btn-bgm-toggle" class="menu-item-btn btn-bgm active">🎵 BGM ON</button>
+            <button id="btn-sfx-toggle" class="menu-item-btn">🔊 効果音</button>
+            <button id="btn-fullscreen-top" class="menu-item-btn">🖥️ 全画面</button>
+            <div class="menu-divider"></div>
+            <button id="btn-back-title" class="menu-item-btn">🏠 タイトルへ戻る</button>
+          </div>
+        </div>
         <button id="btn-end-turn" class="btn-end-turn">次の期へ ▶</button>
       </div>
     </header>
@@ -135,13 +144,14 @@
         <div id="map-svg-wrap" class="map-svg-wrap">
           <svg id="map-svg" viewBox="12 18 1200 720" role="img" aria-label="沖縄本島 戦略地図"></svg>
 
-          <!-- 都道府県大戦風・開戦侵攻カットインバナー -->
+          <!-- 開戦侵攻カットインバナー＆急転演出レイヤー -->
           <div id="invasion-banner" class="invasion-banner hidden"></div>
+          <div id="sakishima-cutin" class="sakishima-cutin hidden"></div>
 
           <div class="map-controls">
             <div class="zoom-bar">
               <button class="zoom-btn active" data-cam="all">全体</button>
-              <button class="zoom-btn" data-cam="south">🏯 中南部</button>
+              <button class="zoom-btn" data-cam="south">🏯 中南部（拡大）</button>
               <button class="zoom-btn" data-cam="north">⛰️ 北部</button>
             </div>
             <div class="map-legend">
@@ -150,12 +160,15 @@
                 <span><i class="dot" style="background:#1e4d7b"></i> 北山</span>
                 <span><i class="dot" style="background:#2b6f4e"></i> 南山</span>
                 <span><i class="dot" style="background:#c48422"></i> 地域按司</span>
-                <span id="legend-akahachi" class="hidden"><i class="dot" style="background:#7d0a2b"></i> <b>アカハチ軍</b></span>
-                <span style="color:var(--ink-muted)">｜ ★勝利拠点 ⚓海路 金線＝同盟</span>
+                <span id="legend-miyako" class="hidden"><i class="dot" style="background:#1a7870"></i> <b>仲宗根軍</b></span>
+                <span id="legend-akahachi" class="hidden"><i class="dot" style="background:#8b1332"></i> <b>アカハチ軍</b></span>
+                <span id="legend-satsuma" class="hidden"><i class="dot" style="background:#1b263b"></i> <b>薩摩島津軍</b></span>
+                <span style="color:var(--ink-muted)">｜ <b>数字＝兵力</b> ★勝利拠点 ⚓海路 <b>地名クリック＝史跡絵巻</b></span>
               </div>
             </div>
           </div>
 
+          <button id="btn-mobile-panel-open" class="mobile-sheet-fab">🏯 選択中の拠点を開く</button>
           <div id="map-status-mini" class="map-status-mini"></div>
           <div class="gsi-credit">出典：国土地理院</div>
         </div>
@@ -182,9 +195,14 @@
   <button id="btn-fs-float-exit" class="fs-float-exit hidden" title="全画面表示を解除する（Escキーでも解除できます）">🗗 全画面解除</button>
   <div id="toast-container" class="toast-container"></div>
 
-  <script src="試作_琉球三山統一_app/data/game_data.js?v=8"></script>
-  <script src="試作_琉球三山統一_app/js/engine.js?v=9"></script>
-  <script src="試作_琉球三山統一_app/js/bgm.js?v=5"></script>
-  <script src="試作_琉球三山統一_app/js/ui.js?v=13"></script>
+  <script src="試作_琉球三山統一_app/data/game_data.js?v=9"></script>
+  <script src="試作_琉球三山統一_app/js/grand_data.js?v=4"></script>
+  <script src="試作_琉球三山統一_app/js/scenarios_data.js?v=1"></script>
+  <script src="試作_琉球三山統一_app/js/tactics_items.js?v=2"></script>
+  <script src="試作_琉球三山統一_app/js/engine.js?v=15"></script>
+  <script src="試作_琉球三山統一_app/js/bgm.js?v=6"></script>
+  <script src="試作_琉球三山統一_app/js/portraits_svg.js?v=2"></script>
+  <script src="試作_琉球三山統一_app/js/site_art.js?v=1"></script>
+  <script src="試作_琉球三山統一_app/js/ui.js?v=24"></script>
 </body>
 </html>

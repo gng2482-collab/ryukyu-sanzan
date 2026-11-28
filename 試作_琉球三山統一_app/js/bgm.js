@@ -276,7 +276,91 @@
     ]
   };
 
-  const TRACKS = { map: MAP_TRACK, battle: BATTLE_TRACK, boss: BOSS_TRACK };
+  // 4. 統一エンディング曲「万国津梁の調べ」（16小節＝128ステップ、BPM 92・C琉球音階の荘厳で温かい祝賀曲）
+  const ENDING_TRACK = {
+    name: "万国津梁の調べ",
+    style: "ending",
+    bpm: 92,
+    length: 128,
+    sanshin: [
+      "C4", null, "E4", "G4", "C5", null, "B4", "G4",
+      "F4", null, "G4", "E4", "C4", null, null, null,
+      "E4", null, "F4", "G4", "B4", null, "C5", "E5",
+      "G5", null, "E5", "C5", "G4", null, null, null,
+      "F4", null, "A4", "C5", "E5", null, "C5", "B4",
+      "G4", null, "E4", "F4", "G4", null, null, null,
+      "C5", null, "B4", "G4", "F4", null, "E4", "G4",
+      "C4", null, "E4", "G4", "C5", null, null, null,
+      "G4", null, "C5", "E5", "G5", null, "E5", "C5",
+      "F5", null, "E5", "C5", "B4", null, "G4", null,
+      "E5", null, "G5", "C6", "B5", null, "G5", "E5",
+      "C5", null, "B4", "G4", "G4", null, null, null,
+      "F4", null, "G4", "B4", "C5", null, "E5", "C5",
+      "G4", null, "F4", "E4", "C4", null, "E4", "G4",
+      "B4", null, "C5", "E5", "G5", null, "E5", "B4",
+      "C5", null, null, null, "C4", null, null, null
+    ],
+    brass: [
+      "C4", null, null, null, null, null, null, null,
+      "F3", null, null, null, "C4", null, null, null,
+      "E4", null, null, null, "G4", null, null, null,
+      "G4", null, null, null, null, null, null, null,
+      "F4", null, null, null, "E4", null, null, null,
+      "G3", null, null, null, "G4", null, null, null,
+      "C4", null, null, null, "G3", null, null, null,
+      "C4", null, null, null, null, null, null, null,
+      "C4", null, null, null, "E4", null, null, null,
+      "F4", null, null, null, "G4", null, null, null,
+      "E4", null, null, null, "G4", null, null, null,
+      "C5", null, null, null, "G4", null, null, null,
+      "F4", null, null, null, "E4", null, null, null,
+      "G3", null, null, null, "C4", null, null, null,
+      "G4", null, null, null, "B4", null, null, null,
+      "C5", null, null, null, "C4", null, null, null
+    ],
+    flute: [
+      "E5", null, null, null, "G5", null, "E5", null,
+      "F5", null, "E5", null, "C5", null, null, null,
+      null, null, "G5", null, "B5", null, "C6", null,
+      "G5", null, null, null, null, null, null, null,
+      "A5", null, null, null, "G5", null, "E5", null,
+      "G5", null, null, null, "E5", null, null, null,
+      "C5", null, "E5", null, "G5", null, "E5", null,
+      "C5", null, null, null, null, null, null, null,
+      "G5", null, null, "E5", "G5", null, "C6", null,
+      "B5", null, "G5", null, "G5", null, null, null,
+      "C6", null, null, "B5", "G5", null, "E5", null,
+      "C5", null, "E5", null, "G5", null, null, null,
+      "F5", null, "G5", null, "E5", null, "C5", null,
+      "G4", null, "C5", null, "E5", null, null, null,
+      "G5", null, "B5", null, "C6", null, "B5", null,
+      "C6", null, null, null, null, null, null, null
+    ],
+    bass: [
+      "C3", null, null, null, "G3", null, null, null,
+      "F3", null, null, null, "C3", null, null, null,
+      "C3", null, null, null, "E3", null, null, null,
+      "G3", null, null, null, "G3", null, null, null,
+      "F3", null, null, null, "C3", null, null, null,
+      "G3", null, null, null, "C3", null, null, null,
+      "F3", null, null, null, "G3", null, null, null,
+      "C3", null, null, null, "C3", null, null, null,
+      "C3", null, null, null, "G3", null, null, null,
+      "F3", null, null, null, "G3", null, null, null,
+      "C3", null, null, null, "E3", null, null, null,
+      "G3", null, null, null, "G3", null, null, null,
+      "F3", null, null, null, "C3", null, null, null,
+      "G3", null, null, null, "C3", null, null, null,
+      "G3", null, null, null, "G3", null, null, null,
+      "C3", null, null, null, "C3", null, null, null
+    ],
+    perc: [
+      "D", null, null, null, "p", null, null, null,
+      "D", null, null, "p", null, null, "p", null
+    ]
+  };
+
+  const TRACKS = { map: MAP_TRACK, battle: BATTLE_TRACK, boss: BOSS_TRACK, ending: ENDING_TRACK };
 
   // ==================== オーディオエンジン ====================
   let ctx = null;
@@ -596,11 +680,12 @@
     }
     const brNote = tr.brass && tr.brass[i];
     if (brNote && N[brNote]) {
+      const isEnding = tr.style === "ending";
       playWarBrass(
         N[brNote],
         time,
-        isBoss ? 0.46 : 0.54,
-        isBoss ? 0.23 : 0.21
+        isEnding ? 1.15 : isBoss ? 0.46 : 0.54,
+        isEnding ? 0.11 : isBoss ? 0.23 : 0.21
       );
     }
     const fNote = tr.flute[i];
